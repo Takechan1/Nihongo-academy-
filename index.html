@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="description" content="Nihongo Academy: aprendé japonés desde cero con lecciones, práctica y seguimiento personal.">
+<title>Nihongo Academy — Academia de Japonés</title>
+<style>
+:root{
+ --bg:#f5f1e8;--surface:#fffdf8;--surface2:#f1ecf5;--ink:#292733;
+ --muted:#797582;--line:#e6dfd4;--purple:#6755a5;--purple-dark:#514184;
+ --rose:#b56e7d;--green:#39765b;--red:#a74747;--shadow:0 12px 32px #302a4010
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:68px;background:#fffdf8eF;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.07em}
+.logo-mark{width:37px;height:37px;border-radius:12px;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:1.35rem}
+.logo small{display:block;font-size:.62rem;letter-spacing:.18em;color:var(--muted);font-weight:650}
+.header-date{text-align:right;color:var(--muted);font-size:.78rem}
+.header-date strong{display:block;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 20px 92px}
+.hero{background:linear-gradient(115deg,#e9e5f5,#f7eee9 65%,#f4e8dd);border:1px solid #e2d9ec;border-radius:26px;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"日本語";position:absolute;right:22px;bottom:-42px;font-size:clamp(5rem,17vw,10rem);font-weight:900;letter-spacing:-.08em;color:#6755a50c;pointer-events:none}
+.eyebrow{font-size:.7rem;font-weight:850;letter-spacing:.18em;color:var(--purple);text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.045em;margin:10px 0 12px;max-width:680px}
+.hero p{color:#625e6c;max-width:610px;margin:0 0 20px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.stat{background:#fffdf8d9;border:1px solid #fff;padding:10px 15px;border-radius:14px;min-width:125px}
+.stat strong{display:block;font-size:1.35rem}.stat small{color:var(--muted);font-size:.76rem}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start;margin-top:20px}
+.sidebar,.content{background:var(--surface);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow)}
+.sidebar{padding:13px;position:sticky;top:84px}
+.side-label{font-size:.67rem;letter-spacing:.16em;color:#99919a;font-weight:850;padding:8px 10px 11px}
+nav{display:grid;gap:4px}
+.navbtn{border:0;background:transparent;color:#666573;text-align:left;padding:11px 12px;border-radius:12px;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer}
+.navbtn:hover{background:#f5f2fa}.navbtn.active{background:#eee9f8;color:var(--purple)}
+.content{padding:clamp(17px,3vw,28px);min-height:510px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h2{margin:0;font-size:1.55rem;letter-spacing:-.035em}.muted{color:var(--muted)}
+.pill{background:#f1eef9;color:var(--purple);border-radius:99px;padding:5px 10px;font-size:.7rem;font-weight:800;letter-spacing:.04em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.lesson{background:#fffefa;border:1px solid var(--line);border-radius:17px;padding:17px;transition:transform .18s,box-shadow .18s}
+.lesson:hover{transform:translateY(-2px);box-shadow:0 10px 24px #3830470c}
+.lesson h3{margin:8px 0 5px;font-size:1.05rem}.lesson p{margin:0 0 13px;color:var(--muted);font-size:.9rem}
+button{font:inherit;cursor:pointer}
+.primary{border:0;background:var(--purple);color:white;padding:10px 15px;border-radius:11px;font-weight:750}
+.primary:hover{background:var(--purple-dark)}
+.secondary{border:1px solid var(--line);background:white;color:#514b60;padding:9px 13px;border-radius:11px;font-weight:650}
+.progress{height:8px;background:#eeeaf1;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),#c18b9b);border-radius:99px}
+.kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.kana{background:#fbf9ff;border:1px solid #e8e2f1;border-radius:13px;padding:10px 3px;text-align:center}
+.kana b{display:block;font-size:1.65rem;color:#49405f}.kana small{color:var(--muted)}
+.question{background:#f7f4fb;border:1px solid #ebe5f3;border-radius:17px;padding:20px;margin:17px 0}
+.qchar{font-size:3.7rem;text-align:center;margin:8px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.choice{border:1px solid #e5deef;background:white;color:var(--ink);padding:12px;border-radius:11px}
+.choice:hover{border-color:var(--purple)}
+.feedback{padding:12px 14px;border-radius:12px;margin:14px 0}
+.good{background:#e7f3eb;color:var(--green)}.bad{background:#faeaea;color:var(--red)}
+.hidden{display:none!important}.phrase{font-size:clamp(1.7rem,6vw,2.6rem);color:var(--purple);font-weight:780;margin:16px 0}
+.footer{text-align:center;color:#99919a;font-size:.78rem;margin:22px 0}
+@media(max-width:760px){
+ header{height:62px;padding:0 15px}.header-date{font-size:.7rem}
+ main{padding:16px 12px 94px}.hero{border-radius:20px}
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:10;border-radius:18px 18px 0 0;padding:7px 7px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #29203918}
+ .side-label{display:none}nav{display:flex;overflow-x:auto;gap:3px;justify-content:space-between}
+ .navbtn{white-space:nowrap;text-align:center;padding:9px 8px;font-size:.7rem;flex:1}
+ .content{min-height:440px}.cards{grid-template-columns:1fr}
+ .stat{min-width:calc(33.333% - 5px);flex:1;padding:9px}.stat strong{font-size:1.1rem}
+ .kana-grid{gap:6px}.kana{padding:8px 2px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><div class="logo-mark">あ</div><div>NIHONGO ACADEMY<small>ACADEMIA PERSONAL DE JAPONÉS</small></div></div>
+ <div class="header-date"><strong id="clock">--:--</strong><span id="today">Cargando fecha…</span></div>
+</header>
+<main>
+<section class="hero">
+ <div class="eyebrow">ようこそ · BIENVENIDO/A</div>
+ <h1>Tu viaje al japonés<br>empieza hoy.</h1>
+ <p>Aprendé desde cero con clases breves, práctica guiada y seguimiento de tus avances. A tu ritmo, paso a paso.</p>
+ <div class="stats">
+  <div class="stat"><strong id="points">0</strong><small>Puntos acumulados</small></div>
+  <div class="stat"><strong id="streak">0 días</strong><small>Racha de estudio</small></div>
+  <div class="stat"><strong id="done">0</strong><small>Lecciones completas</small></div>
+ </div>
+</section>
+<div class="layout">
+<aside class="sidebar"><div class="side-label">MENÚ DE APRENDIZAJE</div><nav>
+ <button class="navbtn active" data-page="home">⌂ Inicio</button>
+ <button class="navbtn" data-page="hiragana">あ Hiragana</button>
+ <button class="navbtn" data-page="katakana">カ Katakana</button>
+ <button class="navbtn" data-page="vocab">言 Vocabulario</button>
+ <button class="navbtn" data-page="grammar">文 Gramática</button>
+ <button class="navbtn" data-page="quiz">✓ Práctica</button>
+ <button class="navbtn" data-page="phrases">花 Frases</button>
+ <button class="navbtn" data-page="progress">☆ Progreso</button>
+ <button class="navbtn" data-page="roadmap">＋ Plan</button>
+</nav></aside>
+<section class="content" id="view"><h2>Preparando tu academia…</h2></section>
+</div>
+<div class="footer">毎日少しずつ · Un poquito cada día. <br>NIHONGO ACADEMY · PROYECTO INDEPENDIENTE</div>
+</main>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const STORAGE_KEY = "nihongo_academy_progress_v1";
+const initial = {points:0,done:[],streak:0,lastDay:"",correct:0,attempts:0};
+let state = initial;
+try { state = {...initial, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")}; } catch(e) {}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){} updateStats();}
+function updateStats(){
+ $("#points").textContent=state.points;
+ $("#streak").textContent=state.streak+" días";
+ $("#done").textContent=state.done.length;
+}
+function updateDateTime(){
+ const now=new Date();
+ $("#clock").textContent=new Intl.DateTimeFormat("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
+ $("#today").textContent=new Intl.DateTimeFormat("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+}
+updateDateTime(); setInterval(updateDateTime,15000);
+const hiragana=[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"],["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"],["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"],["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"],["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"],["は","ha"],["ひ","hi"],["ふ","fu"],["へ","he"],["ほ","ho"],["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"],["や","ya"],["ゆ","yu"],["よ","yo"],["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"],["わ","wa"],["を","wo"],["ん","n"]];
+const katakana=[["ア","a"],["イ","i"],["ウ","u"],["エ","e"],["オ","o"],["カ","ka"],["キ","ki"],["ク","ku"],["ケ","ke"],["コ","ko"],["サ","sa"],["シ","shi"],["ス","su"],["セ","se"],["ソ","so"],["タ","ta"],["チ","chi"],["ツ","tsu"],["テ","te"],["ト","to"],["ナ","na"],["ニ","ni"],["ヌ","nu"],["ネ","ne"],["ノ","no"],["マ","ma"],["ミ","mi"],["ム","mu"],["メ","me"],["モ","mo"]];
+const words=[["こんにちは","konnichiwa","Hola / buenas tardes"],["ありがとう","arigatou","Gracias"],["はい","hai","Sí"],["いいえ","iie","No"],["水","mizu","Agua"],["猫","neko","Gato"],["犬","inu","Perro"],["友達","tomodachi","Amigo/a"],["日本","nihon","Japón"],["おはよう","ohayou","Buenos días (informal)"]];
+const phrases=[["七転び八起き","Nanakorobi yaoki","Caete siete veces, levantate ocho.","Perseverancia"],["継続は力なり","Keizoku wa chikara nari","La constancia se convierte en fuerza.","Disciplina"],["千里の道も一歩から","Senri no michi mo ippo kara","Un camino de mil kilómetros comienza con un paso.","Comienzos"],["雨降って地固まる","Ame futte ji katamaru","Después de la lluvia, la tierra se fortalece.","Resiliencia"],["石の上にも三年","Ishi no ue ni mo sannen","La perseverancia supera las dificultades.","Paciencia"],["毎日少しずつ","Mainichi sukoshi zutsu","Un poquito cada día.","Aprendizaje"],["努力は裏切らない","Doryoku wa uragiranai","El esfuerzo no traiciona.","Esfuerzo"],["初心忘るべからず","Shoshin wasuru bekarazu","No olvides tu espíritu de principiante.","Humildad"]];
+const lessons=[["Hiragana: vocales","Reconocé あ い う え お."],["Hiragana: fila K","Aprendé か き く け こ."],["Primeras palabras","Saludos y expresiones esenciales."],["Gramática: orden básico","El verbo suele ir al final."],["Katakana: vocales","Reconocé ア イ ウ エ オ."]];
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("La lectura de voz no está disponible en este navegador.");return;}
+ const utterance=new SpeechSynthesisUtterance(text);utterance.lang="ja-JP";utterance.rate=.82;
+ speechSynthesis.cancel();speechSynthesis.speak(utterance);
+}
+function todayPhrase(){return phrases[Math.floor(Date.now()/86400000)%phrases.length];}
+function markLesson(i){if(!state.done.includes(i)){state.done.push(i);save();}}
+function page(name){
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const view=$("#view");
+ if(name==="home"){
+  view.innerHTML=`<div class="section-head"><h2>Tu clase de hoy</h2><span class="pill">RUTA INICIAL · N5</span></div>
+  <p class="muted">Empezamos por los fundamentos. Completá las lecciones en orden y repasá todo lo que necesites.</p>
+  <div class="progress"><span style="width:${Math.min(100,state.done.length/5*100)}%"></span></div>
+  <p class="muted">${state.done.length} de 5 primeras lecciones completadas</p>
+  <div class="cards">${lessons.map((l,i)=>`<article class="lesson"><span class="pill">LECCIÓN ${i+1}</span><h3>${l[0]}</h3><p>${l[1]}</p><button class="primary" data-lesson="${i}">${state.done.includes(i)?"Repasar":"Comenzar"}</button></article>`).join("")}</div>
+  <article class="lesson" id="dailyPhrase" style="margin-top:14px"></article>
+  <article class="lesson" style="margin-top:12px"><h3>🎯 Objetivo de hoy</h3><p>Aprendé cinco caracteres, repetí tres palabras en voz alta y completá una evaluación rápida.</p></article>`;
+  view.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>openLesson(Number(b.dataset.lesson))));
+  const ph=todayPhrase();$("#dailyPhrase").innerHTML=`<div class="eyebrow">花 · FRASE JAPONESA DEL DÍA</div><div class="phrase">${ph[0]}</div><p>${ph[2]}</p><div class="muted">${ph[1]}</div><button class="secondary" id="speakDaily">🔊 Escuchar</button>`;
+  $("#speakDaily").addEventListener("click",()=>speak(ph[0]));
+ }
+ if(name==="hiragana"||name==="katakana"){
+  const arr=name==="hiragana"?hiragana:katakana;
+  view.innerHTML=`<div class="section-head"><h2>${name==="hiragana"?"Hiragana · ひらがな":"Katakana · カタカナ"}</h2><span class="pill">${arr.length} CARACTERES</span></div>
+  <p class="muted">${name==="hiragana"?"Se usa en palabras japonesas y elementos gramaticales.":"Se usa principalmente en palabras extranjeras, nombres y préstamos."} Leé cada carácter en voz alta.</p>
+  <div class="kana-grid">${arr.map(x=>`<div class="kana"><b>${x[0]}</b><small>${x[1]}</small></div>`).join("")}</div>
+  <p class="muted">Consejo: memorizá primero las vocales y avanzá fila por fila.</p><button class="primary" id="practiceKana">Practicar caracteres</button>`;
+  $("#practiceKana").addEventListener("click",()=>page("quiz"));
+ }
+ if(name==="vocab"){
+  view.innerHTML=`<div class="section-head"><h2>Vocabulario esencial</h2><span class="pill">10 PALABRAS</span></div><p class="muted">Intentá recordar el significado antes de revelarlo.</p>
+  <div class="cards">${words.map((w,i)=>`<article class="lesson"><h3 style="font-size:1.5rem">${w[0]}</h3><p>${w[1]}</p><button class="secondary" data-word="${i}">Mostrar significado</button><p class="hidden" id="meaning${i}" style="color:var(--green)">${w[2]}</p></article>`).join("")}</div>`;
+  view.querySelectorAll("[data-word]").forEach(b=>b.addEventListener("click",()=>$("#meaning"+b.dataset.word).classList.toggle("hidden")));
+ }
+ if(name==="grammar"){
+  view.innerHTML=`<div class="section-head"><h2>Gramática · 文法</h2><span class="pill">PRINCIPIANTE</span></div>
+  <article class="lesson"><span class="eyebrow">01 · ORDEN DE LA ORACIÓN</span><h3>El verbo suele ir al final</h3><p>En japonés, un orden frecuente es Sujeto + Objeto + Verbo.</p>
+  <div class="question"><div style="font-size:1.35rem">わたしは水を飲みます。</div><p>Watashi wa mizu o nomimasu.</p><b>Yo bebo agua.</b></div>
+  <p><b>わたし</b> = yo · <b>は (wa)</b> = marca el tema · <b>水 (mizu)</b> = agua · <b>を (o)</b> = marca el objeto · <b>飲みます</b> = bebo.</p></article>
+  <article class="lesson" style="margin-top:12px"><span class="eyebrow">02 · PRESENTARSE</span><h3>はじめまして</h3><p>Hajimemashite = Mucho gusto, al conocer a alguien.</p><p><b>わたしは ___ です。</b><br>Watashi wa ___ desu. = Yo soy ___.</p><p>です (desu) da un tono cortés a la oración.</p></article>`;
+ }
+ if(name==="phrases"){
+  const ph=todayPhrase();
+  view.innerHTML=`<div class="section-head"><h2>Frase japonesa del día</h2><span class="pill">${ph[3]}</span></div>
+  <article class="lesson" style="margin-top:18px;text-align:center;padding:28px 18px"><div class="eyebrow">今日の言葉 · PALABRAS DE HOY</div><div class="phrase">${ph[0]}</div><p>${ph[1]}</p><h3>${ph[2]}</h3><button class="primary" id="speakPhrase">🔊 Escuchar pronunciación</button></article>
+  <p class="muted">La frase cambia cada día según la fecha de tu dispositivo.</p>`;
+  $("#speakPhrase").addEventListener("click",()=>speak(ph[0]));
+ }
+ if(name==="quiz")quiz();
+ if(name==="progress"){
+  view.innerHTML=`<div class="section-head"><h2>Mi progreso</h2><span class="pill">TU RECORRIDO</span></div>
+  <div class="cards"><article class="lesson"><h3>${state.points}</h3><p>Puntos acumulados</p></article><article class="lesson"><h3>${state.correct}/${state.attempts}</h3><p>Respuestas correctas / intentos</p></article><article class="lesson"><h3>${state.done.length}</h3><p>Lecciones completadas</p></article><article class="lesson"><h3>${state.streak} días</h3><p>Racha actual</p></article></div>
+  <p class="muted">El progreso se guarda localmente en este navegador y dispositivo.</p><button class="secondary" id="reset">Reiniciar progreso</button>`;
+  $("#reset").addEventListener("click",()=>{if(confirm("¿Seguro que querés borrar todo tu progreso?")){state={...initial,done:[]};save();page("progress");}});
+ }
+ if(name==="roadmap"){
+  view.innerHTML=`<div class="section-head"><h2>Plan de aprendizaje</h2><span class="pill">HOJA DE RUTA</span></div><p class="muted">Vamos a desarrollar la academia por etapas, empezando por una base firme.</p>
+  <div class="cards"><article class="lesson"><span class="pill">ETAPA 1 · AHORA</span><h3>Fundamentos N5</h3><p>Hiragana, katakana, vocabulario cotidiano, partículas, gramática básica y primeras conversaciones.</p></article>
+  <article class="lesson"><span class="pill">ETAPA 2</span><h3>Escuchar y hablar</h3><p>Audio, repetición, comprensión auditiva y práctica de pronunciación.</p></article>
+  <article class="lesson"><span class="pill">ETAPA 3</span><h3>Escritura y kanji</h3><p>Trazos guiados, reconocimiento y lectura de caracteres.</p></article>
+  <article class="lesson"><span class="pill">ETAPA 4</span><h3>Profesor y correcciones</h3><p>Respuestas libres, detección de errores y explicaciones personalizadas.</p></article>
+  <article class="lesson"><span class="pill">ETAPA 5</span><h3>Preparación JLPT</h3><p>Progresión N5, N4, N3, N2 y N1 con simulacros y repasos.</p></article></div>
+  <article class="lesson" style="margin-top:14px"><h3>Tu rutina recomendada · 25 minutos</h3><p>5 min de repaso · 10 min de lección · 5 min de escucha y repetición · 5 min de evaluación.</p><p class="muted">Las correcciones inteligentes y la sincronización entre dispositivos todavía requieren una integración adicional.</p></article>`;
+ }
+}
+function openLesson(i){markLesson(i);if(i===0||i===1)page("hiragana");else if(i===2)page("vocab");else if(i===3)page("grammar");else page("katakana");}
+let currentQ=null,answered=false;
+function quiz(){
+ const pool=hiragana.slice(0,20).map(x=>({q:x[0],a:x[1],type:"sonido"})).concat(words.slice(0,4).map(x=>({q:x[0],a:x[2],type:"significado"})));
+ currentQ=pool[Math.floor(Math.random()*pool.length)];answered=false;
+ let opts=[currentQ.a];while(opts.length<4){const c=pool[Math.floor(Math.random()*pool.length)].a;if(!opts.includes(c))opts.push(c);}opts.sort(()=>Math.random()-.5);
+ const view=$("#view");
+ view.innerHTML=`<div class="section-head"><h2>Práctica rápida</h2><span class="pill">UNA PREGUNTA</span></div><p class="muted">Elegí la respuesta correcta. Al responder, vas a recibir una explicación.</p>
+ <div class="question"><p class="muted" style="text-align:center">¿Cuál es el ${currentQ.type} de este elemento?</p><div class="qchar">${currentQ.q}</div>
+ <div class="choices">${opts.map((o,i)=>`<button class="choice" data-choice="${i}">${o}</button>`).join("")}</div><div id="feedback"></div></div>
+ <button class="primary" id="next" disabled>Siguiente pregunta</button>`;
+ view.querySelectorAll("[data-choice]").forEach((b,i)=>b.addEventListener("click",()=>answer(b,opts[i])));
+ $("#next").addEventListener("click",quiz);
+}
+function answer(btn,value){
+ if(answered)return;answered=true;state.attempts++;const correct=value===currentQ.a;
+ if(correct){state.correct++;state.points+=10;$("#feedback").innerHTML='<div class="feedback good">¡Correcto! +10 puntos. ¡Muy bien!</div>';}
+ else{$("#feedback").innerHTML=`<div class="feedback bad">Todavía no. La respuesta correcta es <b>${currentQ.a}</b>. Repasá este contenido y volvé a intentarlo.</div>`;}
+ btn.style.borderColor=correct?"#39765b":"#b74747";
+ const today=new Date().toLocaleDateString("en-CA");
+ if(state.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toLocaleDateString("en-CA");state.streak=state.lastDay===yesterday?state.streak+1:1;state.lastDay=today;}
+ save();$("#next").disabled=false;
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>page(b.dataset.page)));
+updateStats();page("home");
+})();
+</script>
+</body>
+</html>
